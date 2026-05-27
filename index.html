@@ -1,6 +1,7 @@
-
-<!-- saved from url=(0042)file:///C:/Users/NUTN/Downloads/index.html -->
-<html lang="zh-TW"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"></head><body>
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>「尋寶網」校園失物招領系統 - 互動樣板展示</title>
     <style>
@@ -422,8 +423,8 @@
             z-index: 200;
         }
     </style>
-
-
+</head>
+<body>
 
     <header>
         <div class="header-container">
@@ -433,14 +434,15 @@
             </div>
             <nav>
                 <div class="nav-tabs">
-                    <button class="nav-btn" onclick="switchView(&#39;user-view&#39;)">📱 前台首頁</button>
-                    <button class="nav-btn active" onclick="switchView(&#39;admin-view&#39;)">⚙️ 後台管理系統</button>
+                    <button class="nav-btn" id="btn-user-view" onclick="switchView('user-view')">📱 前台首頁</button>
+                    <button class="nav-btn" id="btn-admin-view" onclick="switchView('admin-view')">⚙️ 後台管理系統</button>
                 </div>
             </nav>
         </div>
     </header>
 
     <main>
+        <!-- 前台畫面 -->
         <section id="user-view" class="view-section">
             <div class="banner">
                 <h2>物歸原主，讓愛延續！</h2>
@@ -464,113 +466,36 @@
                     </select>
                 </div>
                 <div class="action-btns">
-                    <button class="btn btn-warning" onclick="openModal(&#39;lostModal&#39;)">❌ 我掉了東西</button>
-                    <button class="btn btn-success" onclick="openModal(&#39;foundModal&#39;)">💎 我撿到東西</button>
+                    <button class="btn btn-warning" onclick="openModal('lostModal')">❌ 我掉了東西</button>
+                    <button class="btn btn-success" onclick="openModal('foundModal')">💎 我撿到東西</button>
                 </div>
             </div>
 
             <h3 style="margin-bottom: 1rem; border-left: 4px solid var(--primary-color); padding-left: 0.5rem;">失物與拾獲列表</h3>
-            <div class="items-grid" id="userItemsGrid">
-                    <div class="item-card">
-                        <div class="card-img-placeholder">
-                            📷 [ 物品示意圖或照片 ]
-                        </div>
-                        <div class="card-body">
-                            <div class="card-title">
-                                <span style="font-size: 1rem; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; max-width: 180px;">iPhone 13 Pro (天峰藍)</span>
-                                <span class="badge badge-success">待認領</span>
-                            </div>
-                            <div style="margin-bottom: 0.5rem;">
-                                <span class="badge badge-type">3C電子</span>
-                                <span class="badge badge-info" style="background-color: #e0f2fe; color: #0369a1;">同學撿到</span>
-                            </div>
-                            <div class="card-meta">📍 <b>地點：</b>2026/05/24 體育館羽球場</div>
-                            <div class="card-meta">🏢 <b>暫存/聯繫：</b>生輔組保管中</div>
-                            <p class="card-desc">附帶一個犀牛盾軍規黑色防摔殼，螢幕有一角微裂。</p>
-                            <button class="btn btn-primary" style="width: 100%; margin-top: 1rem; font-size: 0.85rem;" onclick="openModal(&#39;claimModal&#39;, 1, &#39;iPhone 13 Pro (天峰藍)&#39;)">🙋 我要認領 / 聯絡</button>
-                        </div>
-                    </div>
-                
-                    <div class="item-card">
-                        <div class="card-img-placeholder">
-                            📷 [ 物品示意圖或照片 ]
-                        </div>
-                        <div class="card-body">
-                            <div class="card-title">
-                                <span style="font-size: 1rem; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; max-width: 180px;">黑色皮革男用長夾</span>
-                                <span class="badge badge-success">待認領</span>
-                            </div>
-                            <div style="margin-bottom: 0.5rem;">
-                                <span class="badge badge-type">證件錢包</span>
-                                <span class="badge badge-info" style="background-color: #e0f2fe; color: #0369a1;">同學撿到</span>
-                            </div>
-                            <div class="card-meta">📍 <b>地點：</b>2026/05/25 圖書館 3 樓自修室</div>
-                            <div class="card-meta">🏢 <b>暫存/聯繫：</b>圖書館一樓櫃台</div>
-                            <p class="card-desc">內有學生證（黃XX同學），以及少許現金與悠遊卡乙張。</p>
-                            <button class="btn btn-primary" style="width: 100%; margin-top: 1rem; font-size: 0.85rem;" onclick="openModal(&#39;claimModal&#39;, 2, &#39;黑色皮革男用長夾&#39;)">🙋 我要認領 / 聯絡</button>
-                        </div>
-                    </div>
-                
-                    <div class="item-card">
-                        <div class="card-img-placeholder">
-                            📷 [ 物品示意圖或照片 ]
-                        </div>
-                        <div class="card-body">
-                            <div class="card-title">
-                                <span style="font-size: 1rem; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; max-width: 180px;">小熊維尼一串鑰匙</span>
-                                <span class="badge badge-warning" style="background-color: #e2e8f0; color: #64748b;">已領回/結案</span>
-                            </div>
-                            <div style="margin-bottom: 0.5rem;">
-                                <span class="badge badge-type">鑰匙</span>
-                                <span class="badge badge-info" style="background-color: #e0f2fe; color: #0369a1;">同學撿到</span>
-                            </div>
-                            <div class="card-meta">📍 <b>地點：</b>2026/05/23 大禮堂正門口</div>
-                            <div class="card-meta">🏢 <b>暫存/聯繫：</b>校門口警衛室</div>
-                            <p class="card-desc">共計有 3 支傳統鑰匙、1 個感應磁扣與一個軟膠小熊玩偶。</p>
-                            <button class="btn btn-secondary" style="width: 100%; margin-top: 1rem; font-size: 0.85rem;" disabled="">已順利結案</button>
-                        </div>
-                    </div>
-                
-                    <div class="item-card">
-                        <div class="card-img-placeholder">
-                            📷 [ 物品示意圖或照片 ]
-                        </div>
-                        <div class="card-body">
-                            <div class="card-title">
-                                <span style="font-size: 1rem; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; max-width: 180px;">尋找：MacBook Air 灰色 (急)</span>
-                                <span class="badge badge-success">待認領</span>
-                            </div>
-                            <div style="margin-bottom: 0.5rem;">
-                                <span class="badge badge-type">3C電子</span>
-                                <span class="badge badge-warning" style="background-color: #fef3c7; color: #b45309;">同學掉了</span>
-                            </div>
-                            <div class="card-meta">📍 <b>地點：</b>2026/05/25 中正堂演講廳</div>
-                            <div class="card-meta">🏢 <b>暫存/聯繫：</b>林同學 0933-111222</div>
-                            <p class="card-desc">筆電外殼貼滿了程式貼紙，裡面有非常重要的期末專題報告檔案，懇請拾得者聯繫！</p>
-                            <button class="btn btn-primary" style="width: 100%; margin-top: 1rem; font-size: 0.85rem;" onclick="openModal(&#39;claimModal&#39;, 4, &#39;尋找：MacBook Air 灰色 (急)&#39;)">🙋 我要認領 / 聯絡</button>
-                        </div>
-                    </div>
-                </div>
+            <div class="items-grid" id="userItemsGrid"></div>
         </section>
 
-        <section id="admin-view" class="view-section active">
+        <!-- 後台畫面 (含登入驗證關卡) -->
+        <section id="admin-view" class="view-section">
             
-            <div id="admin-login-box" class="login-card" style="display: block;">
+            <!-- 狀態一：尚未登入時顯示的登入卡片 -->
+            <div id="admin-login-box" class="login-card">
                 <h3 style="margin-bottom: 0.25rem;">🔐 管理員登入</h3>
                 <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">進入校園失物招領後台管理系統</p>
                 
                 <form onsubmit="handleAdminLogin(event)">
                     <div class="form-group">
                         <label>管理員帳號</label>
-                        <input type="text" id="adminUserField" class="form-control" required="" placeholder="請輸入管理帳號">
+                        <input type="text" id="adminUserField" class="form-control" required placeholder="請輸入管理帳號">
                     </div>
                     <div class="form-group">
                         <label>密碼</label>
-                        <input type="password" id="adminPwdField" class="form-control" required="" placeholder="請輸入密碼">
+                        <input type="password" id="adminPwdField" class="form-control" required placeholder="請輸入密碼">
                     </div>
                     <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">驗證並登入</button>
                 </form>
                 
+                <!-- 測試用密碼提示區塊 -->
                 <div style="margin-top: 1.5rem; background-color: #fff7ed; padding: 1rem; border-radius: 0.375rem; font-size: 0.85rem; border-left: 4px solid var(--warning-color); color: #c2410c;">
                     📌 <b>期末專題展示測試帳密：</b><br>
                     • 帳號：<code>sao_01</code><br>
@@ -578,6 +503,7 @@
                 </div>
             </div>
 
+            <!-- 狀態二：登入成功後才顯示的主儀表板內容 -->
             <div id="admin-main-content" style="display: none;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
                     <h2>⚙️ 管理控制台</h2>
@@ -619,28 +545,29 @@
         </section>
     </main>
 
+    <!-- 各種 Modals -->
     <div id="lostModal" class="modal-overlay">
         <div class="modal-box">
             <div class="modal-header">
                 <h3>❌ 刊登遺失物啟事</h3>
-                <button class="modal-close" onclick="closeModal(&#39;lostModal&#39;)">×</button>
+                <button class="modal-close" onclick="closeModal('lostModal')">&times;</button>
             </div>
-            <form id="lostForm" onsubmit="handleFormSubmit(event, &#39;遺失&#39;)">
+            <form id="lostForm" onsubmit="handleFormSubmit(event, '遺失')">
                 <div class="form-group">
                     <label>聯絡人姓名 *</label>
-                    <input type="text" class="form-control" required="" placeholder="如：王小明">
+                    <input type="text" class="form-control" required placeholder="如：王小明">
                 </div>
                 <div class="form-group">
                     <label>聯絡電話 / Email *</label>
-                    <input type="text" class="form-control" required="" placeholder="如：0912-345678">
+                    <input type="text" class="form-control" required placeholder="如：0912-345678">
                 </div>
                 <div class="form-group">
                     <label>遺失物品名稱 *</label>
-                    <input type="text" class="form-control" required="" placeholder="如：iPhone 13 黑色手機">
+                    <input type="text" class="form-control" required placeholder="如：iPhone 13 黑色手機">
                 </div>
                 <div class="form-group">
                     <label>物品類別 *</label>
-                    <select class="form-control" required="">
+                    <select class="form-control" required>
                         <option value="3C電子">3C電子</option>
                         <option value="證件錢包">證件錢包</option>
                         <option value="鑰匙">鑰匙</option>
@@ -649,7 +576,7 @@
                 </div>
                 <div class="form-group">
                     <label>遺失大約時間與地點 *</label>
-                    <input type="text" class="form-control" required="" placeholder="如：週一下午在大禮堂附近">
+                    <input type="text" class="form-control" required placeholder="如：週一下午在大禮堂附近">
                 </div>
                 <div class="form-group">
                     <label>特徵詳細描述</label>
@@ -664,12 +591,12 @@
         <div class="modal-box">
             <div class="modal-header">
                 <h3>💎 刊登拾獲物通知</h3>
-                <button class="modal-close" onclick="closeModal(&#39;foundModal&#39;)">×</button>
+                <button class="modal-close" onclick="closeModal('foundModal')">&times;</button>
             </div>
-            <form id="foundForm" onsubmit="handleFormSubmit(event, &#39;拾獲&#39;)">
+            <form id="foundForm" onsubmit="handleFormSubmit(event, '拾獲')">
                 <div class="form-group">
                     <label>拾獲人姓名 (可寫匿名) *</label>
-                    <input type="text" class="form-control" required="" value="匿名同學">
+                    <input type="text" class="form-control" required value="匿名同學">
                 </div>
                 <div class="form-group">
                     <label>聯絡電話</label>
@@ -677,11 +604,11 @@
                 </div>
                 <div class="form-group">
                     <label>拾獲物品名稱 *</label>
-                    <input type="text" class="form-control" required="" placeholder="如：一串掛有小熊的鑰匙">
+                    <input type="text" class="form-control" required placeholder="如：一串掛有小熊的鑰匙">
                 </div>
                 <div class="form-group">
                     <label>物品類別 *</label>
-                    <select class="form-control" required="">
+                    <select class="form-control" required>
                         <option value="鑰匙">鑰匙</option>
                         <option value="3C電子">3C電子</option>
                         <option value="證件錢包">證件錢包</option>
@@ -690,11 +617,11 @@
                 </div>
                 <div class="form-group">
                     <label>拾獲精確時間與地點 *</label>
-                    <input type="text" class="form-control" required="" placeholder="如：今日上午 10 點在資工館 2 樓男廁外">
+                    <input type="text" class="form-control" required placeholder="如：今日上午 10 點在資工館 2 樓男廁外">
                 </div>
                 <div class="form-group">
                     <label>目前物品暫存位置 *</label>
-                    <input type="text" class="form-control" required="" placeholder="如：暫存至資工系辦公室">
+                    <input type="text" class="form-control" required placeholder="如：暫存至資工系辦公室">
                 </div>
                 <button type="submit" class="btn btn-success" style="width: 100%;">送出通知 (進入後台審核)</button>
             </form>
@@ -705,25 +632,25 @@
         <div class="modal-box">
             <div class="modal-header">
                 <h3>📝 線上認領申請核對</h3>
-                <button class="modal-close" onclick="closeModal(&#39;claimModal&#39;)">×</button>
+                <button class="modal-close" onclick="closeModal('claimModal')">&times;</button>
             </div>
             <form id="claimForm" onsubmit="handleClaimSubmit(event)">
                 <input type="hidden" id="claimItemId">
                 <div class="form-group">
                     <label>認領物品</label>
-                    <input type="text" id="claimItemName" class="form-control" readonly="" style="background-color: #f1f5f9;">
+                    <input type="text" id="claimItemName" class="form-control" readonly style="background-color: #f1f5f9;">
                 </div>
                 <div class="form-group">
                     <label>您的姓名 *</label>
-                    <input type="text" class="form-control" required="" placeholder="如：林大華">
+                    <input type="text" class="form-control" required placeholder="如：林大華">
                 </div>
                 <div class="form-group">
                     <label>您的聯絡電話 *</label>
-                    <input type="text" class="form-control" required="" placeholder="如：0987-654321">
+                    <input type="text" class="form-control" required placeholder="如：0987-654321">
                 </div>
                 <div class="form-group">
                     <label>物品特徵詳細核對 (防冒領核心欄位) *</label>
-                    <textarea class="form-control" rows="3" required="" placeholder="請詳細說明以證明您是原主。例如：皮夾內的身分證姓名、內含多少元、或是鑰匙有幾支、外殼刮痕等。"></textarea>
+                    <textarea class="form-control" rows="3" required placeholder="請詳細說明以證明您是原主。例如：皮夾內的身分證姓名、內含多少元、或是鑰匙有幾支、外殼刮痕等。"></textarea>
                 </div>
                 <button type="submit" class="btn btn-primary" style="width: 100%;">送出認領申請</button>
             </form>
@@ -795,28 +722,31 @@
             }
         ];
 
-        // 頁面初始化
+        // CRITICAL UPDATE: 確保進入網站時，強制執行前台初始化與按鈕選取
         window.onload = function() {
-            renderUserGrid();
+            switchView('user-view');
         };
 
         // 切換前台/後台視圖
         function switchView(viewId) {
+            // 隱藏所有區塊
             document.querySelectorAll('.view-section').forEach(section => {
                 section.classList.remove('active');
             });
+            // 移除所有按鈕的 active 樣式
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 btn.classList.remove('active');
             });
 
+            // 顯示當前選定的區塊
             document.getElementById(viewId).classList.add('active');
             
             if(viewId === 'user-view') {
-                document.querySelectorAll('.nav-btn')[0].classList.add('active');
+                document.getElementById('btn-user-view').classList.add('active');
                 renderUserGrid(); 
             } else {
-                document.querySelectorAll('.nav-btn')[1].classList.add('active');
-                renderAdminViewWithAuth(); // 後台切換時引入登入檢查
+                document.getElementById('btn-admin-view').classList.add('active');
+                renderAdminViewWithAuth(); 
             }
         }
 
@@ -842,7 +772,6 @@
             const userInput = document.getElementById('adminUserField').value;
             const pwdInput = document.getElementById('adminPwdField').value;
 
-            // 比對對齊資料庫設計的測試帳密
             if (userInput === 'sao_01' && pwdInput === 'pwd1234') {
                 isAdminLoggedIn = true;
                 showToast("🔐 登入成功！歡迎進入生活輔導組後台控制台。");
@@ -1084,4 +1013,6 @@
                 }
             }
         }
-    </script></body></html>
+    </script>
+</body>
+</html>
